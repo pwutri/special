@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🤍</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="lock-screen" id="lock">
+  <h1>For Someone Special 💐</h1>
+  <p>Masukin password dulu yaa</p>
+  <input type="password" id="password" placeholder="••••••">
+  <button onclick="unlock()">Unlock 💗</button>
+  <p id="error"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content hidden" id="content">
+
+  <audio id="bgm" src="about-you.mpeg" loop></audio>
+
+  <!-- flowers & hearts -->
+  <div class="flowers"></div>
+  <div class="hearts"></div>
+
+  <div class="card">
+    <h2>Hey Ibroo 🤍</h2>
+    <p>
+      honestly… aku suka kamu.<br>
+      sejak kita deket, kamu jadi bagian dari hari aku.<br><br>
+
+      i know you’re scared, and it’s okay.<br>
+      tapi malam ini aku cuma mau jujur.<br><br>
+
+      <b>do you wanna try with me?</b><br>
+      pelan-pelan, no pressure 🤍
+    </p>
+
+    <div class="buttons">
+      <button onclick="sendWA('YES')">Yes 💕</button>
+      <button onclick="sendWA('NO')">No 🙂</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function unlock() {
+  const pw = document.getElementById("password").value;
+  if (pw === "112026") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("content").classList.remove("hidden");
+    document.getElementById("bgm").play();
+  } else {
+    document.getElementById("error").innerText = "password salah 😣";
+  }
+}
+
+function sendWA(answer) {
+  const nomorWA = "6289649806030"; 
+  const pesan = encodeURIComponent(
+    "Jawabanku: " + answer + 
+    "\nAku udah buka halaman kamu 🤍"
+  );
+  window.open(`https://wa.me/${nomorWA}?text=${pesan}`, "_blank");
+}
+</script>
+
+</body>
+</html>
